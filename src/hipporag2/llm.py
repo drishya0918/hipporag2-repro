@@ -3,23 +3,23 @@ import json
 from pathlib import Path
 
 from dotenv import load_dotenv
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_groq import ChatGroq
 
-load_dotenv()  # reads GOOGLE_API_KEY from .env
+load_dotenv() 
 
-MODEL_NAME = "gemini-3.5-flash"   # use the same name that worked in test_llm.py
+MODEL_NAME = "openai/gpt-oss-120b"
 CACHE_DIR = Path("cache/llm")
 
-_llm = None  # created once, then reused
+_llm = None
 
 
 def get_llm():
-    """Create the Gemini client the first time it's needed."""
+    """Create the Groq client the first time it's needed."""
     global _llm
     if _llm is None:
-        _llm = ChatGoogleGenerativeAI(model=MODEL_NAME, temperature=0, max_retries=6)
+        _llm = ChatGroq(model=MODEL_NAME, temperature=0, max_retries=6,
+                        reasoning_effort="low")
     return _llm
-
 
 def _cache_path(prompt: str) -> Path:
     """Fingerprint (model + prompt) to get a unique filename."""
