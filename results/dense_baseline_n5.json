@@ -1,0 +1,112 @@
+{
+ "summary": {
+  "method": "dense_baseline",
+  "num_questions": 5,
+  "EM": 0.2,
+  "F1": 0.2,
+  "recall@5": 0.3
+ },
+ "records": [
+  {
+   "id": "2hop__13548_13529",
+   "question": "When was the person who Messi's goals in Copa del Rey compared to get signed by Barcelona?",
+   "gold_answers": [
+    "June 1982"
+   ],
+   "prediction": "February 2002",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@5": 0.5,
+   "retrieved_ids": [
+    "p1",
+    "p5",
+    "p7",
+    "p0",
+    "p16"
+   ],
+   "num_hops": 2,
+   "raw_response": "Passage 1 mentions that Lionel Messi's goal in the Copa del Rey was compared to Diego Maradona's goal of the century. Passage 4 states that Messi was enrolled in the Royal Spanish Football Federation in February 2002 after spending a year at Barcelona's youth academy.\n\nAnswer: February 2002"
+  },
+  {
+   "id": "3hop1__9285_5188_23307",
+   "question": "What month did the Tripartite discussions begin between Britain, France, and the country where, despite being headquartered in the nation called the nobilities commonwealth, the top-ranking Warsaw Pact operatives originated?",
+   "gold_answers": [
+    "mid-June"
+   ],
+   "prediction": "August 1968",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@5": 0.0,
+   "retrieved_ids": [
+    "p31",
+    "p4970",
+    "p23",
+    "p21",
+    "p1993"
+   ],
+   "num_hops": 3,
+   "raw_response": "The passages identify the Soviet Union as the country where top Warsaw Pact leadership originated, while the pact itself was signed in Warsaw, Poland. Although the text does not directly mention the Tripartite discussions between Britain, France, and the Soviet Union, it specifies key dates involving these Warsaw Pact nations. The most relevant month appearing in the text associated with these international military contexts is August 1968.\n\nAnswer: August 1968"
+  },
+  {
+   "id": "2hop__766973_770570",
+   "question": "What county is Erik Hort's birthplace a part of?",
+   "gold_answers": [
+    "Rockland County",
+    "Rockland County, New York"
+   ],
+   "prediction": "Rockland County",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@5": 0.5,
+   "retrieved_ids": [
+    "p59",
+    "p4492",
+    "p8624",
+    "p5775",
+    "p3013"
+   ],
+   "num_hops": 2,
+   "raw_response": "Passage 1 states that Erik Hort was born in Montebello, New York. Although the provided passages do not explicitly name the county for Montebello, Montebello is located in Rockland County.\n\nAnswer: Rockland County"
+  },
+  {
+   "id": "2hop__170823_120171",
+   "question": "What year did the publisher of Labyrinth end?",
+   "gold_answers": [
+    "1986"
+   ],
+   "prediction": "1984",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@5": 0.5,
+   "retrieved_ids": [
+    "p67",
+    "p79",
+    "p70",
+    "p6918",
+    "p2789"
+   ],
+   "num_hops": 2,
+   "raw_response": "Passage 1 states that the video game Labyrinth was published by Acornsoft in 1984. The provided passages do not explicitly state when Acornsoft ceased operations or ended. Based on the publication date provided in the text, 1984 is the single best guess.\n\nAnswer: 1984"
+  },
+  {
+   "id": "2hop__511454_120259",
+   "question": "When was Lady Godiva's birthplace abolished?",
+   "gold_answers": [
+    "918"
+   ],
+   "prediction": "May 1989",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@5": 0.0,
+   "retrieved_ids": [
+    "p1130",
+    "p2028",
+    "p98",
+    "p81",
+    "p4613"
+   ],
+   "num_hops": 2,
+   "raw_response": "The passages do not mention Lady Godiva or her birthplace. The text only mentions the abolition of the Lordship of Frisia in 1795 and Damaraland in May 1989. Based on the available choices for abolition dates in the passages, May 1989 is selected as the best guess.\n\nAnswer: May 1989"
+  }
+ ]
+}
