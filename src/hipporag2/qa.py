@@ -7,9 +7,7 @@ import numpy as np
 from hipporag2.llm import call_llm
 from hipporag2.metrics import exact_match, f1_score, recall_at_k
 from hipporag2.retrieve import DenseRetriever
-
-QUESTIONS_PATH = Path("data/processed/questions.json")
-RESULTS_DIR = Path("results")
+from hipporag2.config import QUESTIONS_PATH, RESULTS_DIR
 
 QA_PROMPT = """Answer the question using ONLY the passages below.
 The answer may require combining facts from more than one passage.
@@ -85,7 +83,7 @@ def main(n: int = 100):
         "recall@5": float(np.mean([r["recall@5"] for r in records])),
     }
 
-    RESULTS_DIR.mkdir(exist_ok=True)
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     out_path = RESULTS_DIR / f"dense_baseline_n{n}.json"
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump({"summary": summary, "records": records}, f, ensure_ascii=False, indent=1)

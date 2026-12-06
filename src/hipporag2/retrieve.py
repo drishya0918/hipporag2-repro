@@ -5,11 +5,7 @@ import numpy as np
 
 from hipporag2.embed import embed_corpus, embed_texts
 from hipporag2.metrics import recall_at_k
-
-CORPUS_PATH = Path("data/processed/corpus.json")
-QUESTIONS_PATH = Path("data/processed/questions.json")
-
-# bge models recommend this prefix on QUESTIONS (not on passages)
+from hipporag2.config import CORPUS_PATH, QUESTIONS_PATH
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 
 

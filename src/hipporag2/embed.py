@@ -3,11 +3,8 @@ from pathlib import Path
 
 import numpy as np
 from sentence_transformers import SentenceTransformer
-
+from hipporag2.config import CACHE_DIR, CORPUS_PATH
 MODEL_NAME = "BAAI/bge-small-en-v1.5"
-CACHE_DIR = Path("cache")
-CORPUS_PATH = Path("data/processed/corpus.json")
-
 _model = None 
 
 def get_model():
@@ -31,7 +28,7 @@ def embed_texts(texts: list[str], show_progress: bool = False) -> np.ndarray:
 
 def embed_corpus() -> np.ndarray:
     """Embed every passage once and cache the result to disk."""
-    CACHE_DIR.mkdir(exist_ok=True)
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
     out_path = CACHE_DIR / "passage_embeddings.npy"
 
     if out_path.exists():
