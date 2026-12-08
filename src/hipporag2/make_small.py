@@ -1,16 +1,15 @@
 import json
+import sys
 from pathlib import Path
 
 from hipporag2.data import passage_key
 
 RAW_PATH = Path("data/musique.json")
-OUT_DIR = Path("data/processed_small")
-N_QUESTIONS = 100
 
 
-def main():
+def main(start: int, end: int, out_dir: Path):
     with open(RAW_PATH, encoding="utf-8") as f:
-        raw = json.load(f)[:N_QUESTIONS]
+        raw = json.load(f)[start:end]
 
     corpus, key_to_id, questions = [], {}, []
     for q in raw:
@@ -32,16 +31,20 @@ def main():
             "num_hops": len(q["question_decomposition"]),
         })
 
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    with open(OUT_DIR / "corpus.json", "w", encoding="utf-8") as f:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with open(out_dir / "corpus.json", "w", encoding="utf-8") as f:
         json.dump(corpus, f, ensure_ascii=False, indent=1)
-    with open(OUT_DIR / "questions.json", "w", encoding="utf-8") as f:
+    with open(out_dir / "questions.json", "w", encoding="utf-8") as f:
         json.dump(questions, f, ensure_ascii=False, indent=1)
 
+    print(f"Questions {start}-{end - 1} -> {out_dir}")
     print("Questions:", len(questions))
     print("Passages (after removing duplicates):", len(corpus))
     print("Questions with no gold passages:", sum(1 for q in questions if not q["gold_passage_ids"]))
 
 
 if __name__ == "__main__":
-    main()
+    start = int(sys.argv[1]) if len(sys.argv) > 1 else 0
+    end = int(sys.argv[2]) if len(sys.argv) > 2 else 100
+    out_dir = Path(sys.argv[3]) if len(sys.argv) > 3 else Path("data/processed_small")
+    main(start, end, out_dir)
