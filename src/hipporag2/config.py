@@ -1,7 +1,7 @@
 from pathlib import Path
 
 # Which dataset the whole project uses: "small", "heldout" or "full"
-DATASET = "heldout"
+DATASET = "small"
 
 DATA_DIRS = {
     "full": Path("data/processed"),            # all 1,000 questions, 11,656 passages

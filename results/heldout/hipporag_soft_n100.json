@@ -1,0 +1,2270 @@
+{
+ "summary": {
+  "method": "hipporag_soft",
+  "num_questions": 100,
+  "recall@2": 0.48,
+  "recall@5": 0.6316666666666666,
+  "EM": 0.4,
+  "F1": 0.5183492063492063,
+  "fallback_rate": 0.0,
+  "recall@5_by_hops": {
+   "2": 0.7545454545454545,
+   "3": 0.5238095238095238,
+   "4": 0.4117647058823529
+  }
+ },
+ "records": [
+  {
+   "id": "2hop__215898_67465",
+   "question": "When did the performer of I Love Life, Thank You release Best Day Ever?",
+   "gold_answers": [
+    "March 11, 2011"
+   ],
+   "prediction": "March 2011",
+   "em": 0.0,
+   "f1": 0.8,
+   "recall@2": 0.5,
+   "recall@5": 0.5,
+   "retrieved_ids": [
+    "p9",
+    "p0",
+    "p1601",
+    "p156",
+    "p907"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Mac Miller released “Best Day Ever” in March 2011.  \nAnswer: March 2011"
+  },
+  {
+   "id": "4hop3__129456_29339_508306_70744",
+   "question": "Between the state university in the state without North Point Mall and where Edwards won the primary and the university in Fort Hill's town which has the more national championships?",
+   "gold_answers": [
+    "University of South Carolina",
+    "SC"
+   ],
+   "prediction": "University of South Carolina",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 0.25,
+   "recall@5": 0.75,
+   "retrieved_ids": [
+    "p28",
+    "p132",
+    "p37",
+    "p1697",
+    "p29"
+   ],
+   "num_hops": 4,
+   "fallback": false,
+   "raw_response": "The university in the state without North Point Mall and where Edwards won the primary is the University of South Carolina, which has more national championships than the university in Fort Hill’s town.  \nAnswer: University of South Carolina"
+  },
+  {
+   "id": "2hop__7855_7794",
+   "question": "What is the population in 2010 of they city popular with tourists?",
+   "gold_answers": [
+    "8.005 million"
+   ],
+   "prediction": "39,558",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.0,
+   "recall@5": 0.5,
+   "retrieved_ids": [
+    "p1440",
+    "p1442",
+    "p1432",
+    "p795",
+    "p51"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Answer: 39,558"
+  },
+  {
+   "id": "2hop__494659_5385",
+   "question": "How many people work at the school that holds the Julian P. Kanter Political Commercial Archive?",
+   "gold_answers": [
+    "11,900"
+   ],
+   "prediction": "11,900",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 1.0,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p79",
+    "p63",
+    "p734",
+    "p76",
+    "p716"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "The University of Oklahoma employs 11,900 people.\n\nAnswer: 11,900"
+  },
+  {
+   "id": "3hop1__373866_5189_63702",
+   "question": "When did the U.S. and the country in effective control of political and military functions of the group the People's Socialist Republic of Albania was a member of become allies?",
+   "gold_answers": [
+    "June 1941"
+   ],
+   "prediction": "June 1941",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 0.3333333333333333,
+   "recall@5": 0.3333333333333333,
+   "retrieved_ids": [
+    "p92",
+    "p1139",
+    "p861",
+    "p986",
+    "p998"
+   ],
+   "num_hops": 3,
+   "fallback": false,
+   "raw_response": "Answer: June 1941"
+  },
+  {
+   "id": "2hop__46550_85990",
+   "question": "Who were the leaders of the opposition of the party that controlled the house of representatives in 2002?",
+   "gold_answers": [
+    "anti-slavery activists, modernizers, ex Whigs and ex Free Soilers"
+   ],
+   "prediction": "Nancy Pelosi",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.0,
+   "recall@5": 0.0,
+   "retrieved_ids": [
+    "p106",
+    "p113",
+    "p304",
+    "p1125",
+    "p115"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Answer: Nancy Pelosi"
+  },
+  {
+   "id": "4hop1__749363_49925_13759_736921",
+   "question": "In what state is the district where the man who wanted to reform the religion practiced by Innocenzo Ferrieri preached a sermon on Marian devotion?",
+   "gold_answers": [
+    "Saxony-Anhalt"
+   ],
+   "prediction": "Ontario",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.25,
+   "recall@5": 0.25,
+   "retrieved_ids": [
+    "p135",
+    "p122",
+    "p1457",
+    "p1282",
+    "p1450"
+   ],
+   "num_hops": 4,
+   "fallback": false,
+   "raw_response": "Answer: Ontario"
+  },
+  {
+   "id": "3hop1__652852_2053_5289",
+   "question": "What UK label was purchased by the company that, along with the distributor of The Cube, and ABC, is the other major New York-based broadcaster?",
+   "gold_answers": [
+    "Oriole Records.",
+    "Oriole Records"
+   ],
+   "prediction": "Oriole Records",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 0.3333333333333333,
+   "recall@5": 0.6666666666666666,
+   "retrieved_ids": [
+    "p1601",
+    "p148",
+    "p151",
+    "p146",
+    "p140"
+   ],
+   "num_hops": 3,
+   "fallback": false,
+   "raw_response": "Oriole Records\n\nAnswer: Oriole Records"
+  },
+  {
+   "id": "2hop__130404_59180",
+   "question": "What date saw the writing of the song where the devil went down to the state where WDXQ is located?",
+   "gold_answers": [
+    "May 21, 1979"
+   ],
+   "prediction": "May 21, 1979",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 0.5,
+   "recall@5": 0.5,
+   "retrieved_ids": [
+    "p168",
+    "p480",
+    "p4",
+    "p825",
+    "p1333"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "The passage about the song states it was released on May 21, 1979.  \n\nAnswer: May 21, 1979"
+  },
+  {
+   "id": "2hop__575797_91104",
+   "question": "What is the experimental satellite that was the forerunner to communication satellite of the operator of INSAT-4CR called?",
+   "gold_answers": [
+    "ATS - 6 (Applications Technology Satellite - 6)",
+    "ATS-6"
+   ],
+   "prediction": "ATS-6",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 0.5,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p186",
+    "p180",
+    "p183",
+    "p190",
+    "p192"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "The experimental satellite that served as a forerunner to ISRO’s communication satellites is the ATS‑6.\n\nAnswer: ATS-6"
+  },
+  {
+   "id": "4hop1__842143_153080_159767_81096",
+   "question": "Who won the 1993 Indy Car Race in the largest city of the state containing the city where the performer of the album Mingus Three is from?",
+   "gold_answers": [
+    "Mario Andretti"
+   ],
+   "prediction": "Al Unser Jr.",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.5,
+   "recall@5": 0.5,
+   "retrieved_ids": [
+    "p203",
+    "p211",
+    "p1433",
+    "p1110",
+    "p421"
+   ],
+   "num_hops": 4,
+   "fallback": false,
+   "raw_response": "The performer of the album “Mingus Three” is Charles Mingus, who was raised in Los Angeles, California; the largest city in California is Los Angeles. The 1993 Indy Car race held in Los Angeles (the Grand Prix of Long Beach) was won by Al Unser Jr.\n\nAnswer: Al Unser Jr."
+  },
+  {
+   "id": "3hop1__662618_339990_54675",
+   "question": "What mountain can you see from Portland in the state where Fishing Creek Confederacy is located?",
+   "gold_answers": [
+    "Tualatin Mountains"
+   ],
+   "prediction": "North Mountain",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.3333333333333333,
+   "recall@5": 0.3333333333333333,
+   "retrieved_ids": [
+    "p236",
+    "p1666",
+    "p1133",
+    "p238",
+    "p1314"
+   ],
+   "num_hops": 3,
+   "fallback": false,
+   "raw_response": "The mountain mentioned is North Mountain.  \nAnswer: North Mountain"
+  },
+  {
+   "id": "4hop2__161602_426860_88460_63559",
+   "question": "When was Burma's name changed to that of the country on the natural boundary between the country that hosted the tournament and the country where That Dam is from?",
+   "gold_answers": [
+    "1235"
+   ],
+   "prediction": "1989",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.25,
+   "recall@5": 0.5,
+   "retrieved_ids": [
+    "p247",
+    "p249",
+    "p240",
+    "p818",
+    "p933"
+   ],
+   "num_hops": 4,
+   "fallback": false,
+   "raw_response": "Answer: 1989"
+  },
+  {
+   "id": "3hop2__222979_133154_40768",
+   "question": "When did the maker of the Acura EL, the company that owns Scion, and Nissan, open US assembly plants?",
+   "gold_answers": [
+    "1981"
+   ],
+   "prediction": "1983",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.3333333333333333,
+   "recall@5": 0.3333333333333333,
+   "retrieved_ids": [
+    "p269",
+    "p272",
+    "p263",
+    "p267",
+    "p266"
+   ],
+   "num_hops": 3,
+   "fallback": false,
+   "raw_response": "The passage states that a decade after the 1973 oil crisis, Honda, Toyota and Nissan opened US assembly plants, which is 1983.  \nAnswer: 1983"
+  },
+  {
+   "id": "3hop2__9951_20335_9331",
+   "question": "What dissolved the privileges in Poland of the empire that the British sided with against the Ottomans, the Kingdom that acquired some Thuringian territory in 1815, and the Habsburg Monarchy?",
+   "gold_answers": [
+    "March Constitution of Poland",
+    "PL",
+    "POL",
+    "Poland"
+   ],
+   "prediction": "March Constitution of Poland in 1921",
+   "em": 0.0,
+   "f1": 0.8,
+   "recall@2": 0.6666666666666666,
+   "recall@5": 0.6666666666666666,
+   "retrieved_ids": [
+    "p284",
+    "p299",
+    "p296",
+    "p287",
+    "p663"
+   ],
+   "num_hops": 3,
+   "fallback": false,
+   "raw_response": "The March Constitution of Poland in 1921 dissolved the privileges.  \nAnswer: March Constitution of Poland in 1921"
+  },
+  {
+   "id": "3hop2__38326_92991_76291",
+   "question": "When did the political party of Stewart and Harlan take control of the body that has Standing Rules derived from Article One that do not apply to the House?",
+   "gold_answers": [
+    "January 2015"
+   ],
+   "prediction": "January 3, 2015",
+   "em": 0.0,
+   "f1": 0.8,
+   "recall@2": 0.3333333333333333,
+   "recall@5": 0.3333333333333333,
+   "retrieved_ids": [
+    "p314",
+    "p310",
+    "p806",
+    "p315",
+    "p303"
+   ],
+   "num_hops": 3,
+   "fallback": false,
+   "raw_response": "The Republicans gained control of the Senate at the start of the 114th Congress, which met on January 3 2015.  \nAnswer: January 3, 2015"
+  },
+  {
+   "id": "2hop__207476_625987",
+   "question": "Who is the grandmother of Philippe, Duke of Orléans?",
+   "gold_answers": [
+    "Marie de' Medici"
+   ],
+   "prediction": "Anne of Austria",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.5,
+   "recall@5": 0.5,
+   "retrieved_ids": [
+    "p328",
+    "p336",
+    "p331",
+    "p337",
+    "p333"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Answer: Anne of Austria"
+  },
+  {
+   "id": "4hop1__711773_508773_85832_745702",
+   "question": "Who's the son of the Italian navigator who explored the eastern coast of the continent Manuel Balbi was born in?",
+   "gold_answers": [
+    "Sebastian Cabot"
+   ],
+   "prediction": "Sebastian Cabot",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 0.25,
+   "recall@5": 0.75,
+   "retrieved_ids": [
+    "p351",
+    "p1561",
+    "p349",
+    "p340",
+    "p350"
+   ],
+   "num_hops": 4,
+   "fallback": false,
+   "raw_response": "Answer: Sebastian Cabot"
+  },
+  {
+   "id": "4hop1__39871_314549_131976_90181",
+   "question": "What is the deepest part of the ocean by the state where Main Street Station is located?",
+   "gold_answers": [
+    "Milwaukee Deep"
+   ],
+   "prediction": "Milwaukee Deep",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 0.25,
+   "recall@5": 0.75,
+   "retrieved_ids": [
+    "p377",
+    "p220",
+    "p371",
+    "p369",
+    "p1512"
+   ],
+   "num_hops": 4,
+   "fallback": false,
+   "raw_response": "The Main Street Station is in Richmond, which is in Virginia. The deepest ocean point mentioned in the passages is the Milwaukee Deep.  \n\nAnswer: Milwaukee Deep"
+  },
+  {
+   "id": "3hop1__337705_132457_51423",
+   "question": "What is the name of the castle in the city where the performer of Never Too Loud was formed?",
+   "gold_answers": [
+    "Casa Loma"
+   ],
+   "prediction": "Casa Loma",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 0.6666666666666666,
+   "recall@5": 0.6666666666666666,
+   "retrieved_ids": [
+    "p388",
+    "p395",
+    "p625",
+    "p1017",
+    "p1021"
+   ],
+   "num_hops": 3,
+   "fallback": false,
+   "raw_response": "The band Danko Jones was formed in Toronto, and the well‑known castle located in that city is Casa Loma.  \nAnswer: Casa Loma"
+  },
+  {
+   "id": "4hop1__88342_49853_128008_80286",
+   "question": "Who has the most hits in the league whose member team has the most wins of the championship series which proceeds the MVP award?",
+   "gold_answers": [
+    "Pete Rose"
+   ],
+   "prediction": "Pete Rose",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 0.25,
+   "recall@5": 0.25,
+   "retrieved_ids": [
+    "p403",
+    "p413",
+    "p1425",
+    "p405",
+    "p412"
+   ],
+   "num_hops": 4,
+   "fallback": false,
+   "raw_response": "Answer: Pete Rose"
+  },
+  {
+   "id": "2hop__135651_669373",
+   "question": "Which university employed the person that Mach bands are named after?",
+   "gold_answers": [
+    "Charles University"
+   ],
+   "prediction": "Charles University in Prague",
+   "em": 0.0,
+   "f1": 0.6666666666666666,
+   "recall@2": 0.5,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p427",
+    "p423",
+    "p591",
+    "p435",
+    "p439"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Ernst Mach was a professor at Charles University in Prague.  \nAnswer: Charles University in Prague"
+  },
+  {
+   "id": "2hop__25788_25839",
+   "question": "What is the maximum load drawn by the device that was designed to standardize connection of computer peripherals?",
+   "gold_answers": [
+    "five unit loads"
+   ],
+   "prediction": "900 mA",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 1.0,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p452",
+    "p440",
+    "p445",
+    "p443",
+    "p449"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Answer: 900 mA"
+  },
+  {
+   "id": "2hop__815205_590407",
+   "question": "Where is the headquarters of the organization that the Office of Science Education is a part of?",
+   "gold_answers": [
+    "Bethesda"
+   ],
+   "prediction": "Bethesda, MD",
+   "em": 0.0,
+   "f1": 0.6666666666666666,
+   "recall@2": 1.0,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p467",
+    "p462",
+    "p460",
+    "p476",
+    "p1648"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Answer: Bethesda, MD"
+  },
+  {
+   "id": "2hop__9512_36630",
+   "question": "Which countries found economic growth while cog-railways were built in the Alps?",
+   "gold_answers": [
+    "United Kingdom and Prussia",
+    "United Kingdom"
+   ],
+   "prediction": "Switzerland",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.5,
+   "recall@5": 0.5,
+   "retrieved_ids": [
+    "p489",
+    "p484",
+    "p1487",
+    "p1554",
+    "p494"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "The passage about rail travel notes that Switzerland has a high density of railway track, implying it benefited economically from the early‑20th‑century cog‑railway development in the Alps.  \n\nAnswer: Switzerland"
+  },
+  {
+   "id": "2hop__226204_69048",
+   "question": "Who is the chief judge of Friday Osanebi's birthplace?",
+   "gold_answers": [
+    "Honorable Justice Abiodun Smith"
+   ],
+   "prediction": "Chief Judge of Delta State",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.5,
+   "recall@5": 0.5,
+   "retrieved_ids": [
+    "p518",
+    "p1686",
+    "p1773",
+    "p647",
+    "p492"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Answer: Chief Judge of Delta State"
+  },
+  {
+   "id": "2hop__37097_86208",
+   "question": "When does the river that the majority of Egyptians live near flood each year?",
+   "gold_answers": [
+    "August",
+    "Aug"
+   ],
+   "prediction": "August 15",
+   "em": 0.0,
+   "f1": 0.6666666666666666,
+   "recall@2": 0.5,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p531",
+    "p529",
+    "p533",
+    "p1344",
+    "p1164"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "The flooding occurs each year beginning on August 15.  \nAnswer: August 15"
+  },
+  {
+   "id": "2hop__107238_64918",
+   "question": "Who was president when congress declared war on the country where Glumpers was filmed?",
+   "gold_answers": [
+    "President McKinley"
+   ],
+   "prediction": "Woodrow Wilson",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.0,
+   "recall@5": 0.0,
+   "retrieved_ids": [
+    "p541",
+    "p555",
+    "p549",
+    "p284",
+    "p1561"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Answer: Woodrow Wilson"
+  },
+  {
+   "id": "2hop__622637_120171",
+   "question": "What year did the company that published Starship Command end?",
+   "gold_answers": [
+    "1986"
+   ],
+   "prediction": "1986",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 1.0,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p576",
+    "p560",
+    "p575",
+    "p1211",
+    "p1011"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Acornsoft stopped operating as a separate company in January 1986.  \nAnswer: 1986"
+  },
+  {
+   "id": "2hop__31585_61048",
+   "question": "Who was the US physicist who directed the project that developed the first atomic bomb at the same place where Feynman worked on Water Boiler?",
+   "gold_answers": [
+    "Robert Oppenheimer",
+    "J. Robert Oppenheimer"
+   ],
+   "prediction": "Robert Oppenheimer",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 0.5,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p587",
+    "p591",
+    "p593",
+    "p592",
+    "p594"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Answer: Robert Oppenheimer"
+  },
+  {
+   "id": "2hop__811015_3300",
+   "question": "What season was the performer of Blue Skies on?",
+   "gold_answers": [
+    "season three"
+   ],
+   "prediction": "season 3",
+   "em": 0.0,
+   "f1": 0.5,
+   "recall@2": 0.5,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p601",
+    "p1736",
+    "p1741",
+    "p1737",
+    "p608"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Diana DeGarmo was the runner‑up on season 3 of American Idol.  \nAnswer: season 3"
+  },
+  {
+   "id": "2hop__203437_152093",
+   "question": "What label was responsible for the performer of Live Life Loud?",
+   "gold_answers": [
+    "Fair Trade Services"
+   ],
+   "prediction": "Fair Trade Services",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 1.0,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p625",
+    "p634",
+    "p626",
+    "p392",
+    "p388"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Answer: Fair Trade Services"
+  },
+  {
+   "id": "2hop__636597_480615",
+   "question": "What city is located in the county containing Qiantong?",
+   "gold_answers": [
+    "Ningbo"
+   ],
+   "prediction": "Ningbo",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 1.0,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p646",
+    "p649",
+    "p59",
+    "p1244",
+    "p936"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Answer: Ningbo"
+  },
+  {
+   "id": "4hop2__161324_14670_8987_8529",
+   "question": "A country's military branch, the equivalent of which in the US contains the Air Defense Artillery, was unprepared for the invasion of the country occupied by the Nazi's. When was the word \"Slavs\" used in the national anthem of the unprepared country?",
+   "gold_answers": [
+    "1943–1992"
+   ],
+   "prediction": "1943–1992",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 0.25,
+   "recall@5": 0.25,
+   "retrieved_ids": [
+    "p666",
+    "p81",
+    "p671",
+    "p663",
+    "p92"
+   ],
+   "num_hops": 4,
+   "fallback": false,
+   "raw_response": "Answer: 1943–1992"
+  },
+  {
+   "id": "2hop__860241_766393",
+   "question": "What award was received by the person who authored Missing Person?",
+   "gold_answers": [
+    "Nobel Prize in Literature",
+    "Austrian State Prize for European Literature",
+    "Prix mondial Cino Del Duca",
+    "Grand Prix du roman de l'Académie française",
+    "Prix Goncourt"
+   ],
+   "prediction": "Prix Goncourt",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 1.0,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p676",
+    "p692",
+    "p688",
+    "p682",
+    "p604"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "The novel *Missing Person* was written by Patrick Modiano, who was awarded the 1978 Prix Goncourt for it.  \nAnswer: Prix Goncourt"
+  },
+  {
+   "id": "2hop__778212_22458",
+   "question": "What does the abbreviated name of the organization that includes the Scottish Football Association as a member, stand for?",
+   "gold_answers": [
+    "International Federation of Association Football",
+    "FIFA"
+   ],
+   "prediction": "Fédération Internationale de Football Association",
+   "em": 0.0,
+   "f1": 0.4000000000000001,
+   "recall@2": 0.5,
+   "recall@5": 0.5,
+   "retrieved_ids": [
+    "p1768",
+    "p707",
+    "p258",
+    "p712",
+    "p257"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "FIFA is the abbreviation for Fédération Internationale de Football Association.  \nAnswer: Fédération Internationale de Football Association"
+  },
+  {
+   "id": "2hop__510860_22402",
+   "question": "How many students attend the school that employs Roberto Andorno?",
+   "gold_answers": [
+    "nearly 25,000",
+    "University of Zurich"
+   ],
+   "prediction": "300,000",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.5,
+   "recall@5": 0.5,
+   "retrieved_ids": [
+    "p735",
+    "p1645",
+    "p719",
+    "p734",
+    "p1644"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Answer: 300,000"
+  },
+  {
+   "id": "2hop__136214_483189",
+   "question": "The person whom Sikyona is named after is part of what?",
+   "gold_answers": [
+    "Greek mythology"
+   ],
+   "prediction": "Greek mythology",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 1.0,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p745",
+    "p755",
+    "p637",
+    "p738",
+    "p1039"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Sikyona is named after Sicyon, who is a figure in Greek mythology.  \nAnswer: Greek mythology"
+  },
+  {
+   "id": "2hop__149983_108549",
+   "question": "Who wrote the fictional work Doctor Fate exists in?",
+   "gold_answers": [
+    "Alfred Gough",
+    "Miles Millar"
+   ],
+   "prediction": "Gardner Fox",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.0,
+   "recall@5": 0.0,
+   "retrieved_ids": [
+    "p763",
+    "p571",
+    "p1500",
+    "p1059",
+    "p166"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Answer: Gardner Fox"
+  },
+  {
+   "id": "2hop__21104_16334",
+   "question": "The 2010 study found that what modern population is most closely related to the group that represents at least 70% of Jews worldwide?",
+   "gold_answers": [
+    "modern-day Italians"
+   ],
+   "prediction": "modern-day Italians",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 1.0,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p780",
+    "p791",
+    "p790",
+    "p779",
+    "p789"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Answer: modern-day Italians"
+  },
+  {
+   "id": "3hop2__36497_89854_76291",
+   "question": "When did the party who holds the majority in the House of Representatives, take control of the political body that the President calls on for support in his USAF appointments?",
+   "gold_answers": [
+    "January 2015"
+   ],
+   "prediction": "the majority party",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.3333333333333333,
+   "recall@5": 0.3333333333333333,
+   "retrieved_ids": [
+    "p803",
+    "p303",
+    "p114",
+    "p109",
+    "p1125"
+   ],
+   "num_hops": 3,
+   "fallback": false,
+   "raw_response": "Answer: the majority party"
+  },
+  {
+   "id": "3hop1__103440_443779_52195",
+   "question": "Kiwil's birth country participated in a Commission of Truth and Friendship. Who is the president of the other country that participated?",
+   "gold_answers": [
+    "Francisco Guterres"
+   ],
+   "prediction": "Francisco Guterres",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 0.6666666666666666,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p814",
+    "p809",
+    "p822",
+    "p826",
+    "p818"
+   ],
+   "num_hops": 3,
+   "fallback": false,
+   "raw_response": "The Commission of Truth and Friendship was between Indonesia and East Timor, and the president of East Timor is Francisco Guterres.\n\nAnswer: Francisco Guterres"
+  },
+  {
+   "id": "2hop__73717_653666",
+   "question": "Who was the mother of the person who found the sacred writings that became the Book of Mormon?",
+   "gold_answers": [
+    "Lucy Mack Smith"
+   ],
+   "prediction": "Lucy Mack Smith",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 1.0,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p842",
+    "p845",
+    "p828",
+    "p1554",
+    "p508"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Lucy Mack Smith  \nAnswer: Lucy Mack Smith"
+  },
+  {
+   "id": "2hop__34594_160249",
+   "question": "Between which years was the war with the person who suffered a great amount of losses battling the Roman army?",
+   "gold_answers": [
+    "323–272 BC"
+   ],
+   "prediction": "218 BC to 201 BC",
+   "em": 0.0,
+   "f1": 0.28571428571428575,
+   "recall@2": 0.0,
+   "recall@5": 0.0,
+   "retrieved_ids": [
+    "p859",
+    "p99",
+    "p135",
+    "p865",
+    "p573"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "The war was the Second Punic War, which lasted from 218 BC to 201 BC.  \nAnswer: 218 BC to 201 BC"
+  },
+  {
+   "id": "2hop__58168_38663",
+   "question": "What was the percentage that the Dow Jones fell when the US had the highest unemployment rate?",
+   "gold_answers": [
+    "54.7%"
+   ],
+   "prediction": "22.61%",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.0,
+   "recall@5": 0.5,
+   "retrieved_ids": [
+    "p880",
+    "p882",
+    "p884",
+    "p516",
+    "p877"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "The Dow Jones fell 22.61% during the crash, and the United States’ highest unemployment rate was 25% during the Great Depression; thus the percentage the Dow Jones fell when the US had its highest unemployment rate is 22.61%.\n\nAnswer: 22.61%"
+  },
+  {
+   "id": "2hop__15416_58040",
+   "question": "What is the highest city in the state where Dell ranks sixth by revenue?",
+   "gold_answers": [
+    "Fort Davis"
+   ],
+   "prediction": "Arlington",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.5,
+   "recall@5": 0.5,
+   "retrieved_ids": [
+    "p904",
+    "p901",
+    "p899",
+    "p217",
+    "p378"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Answer: Arlington"
+  },
+  {
+   "id": "4hop1__567737_141375_458768_33677",
+   "question": "When was the most recent Bicycle Friendly Community Award given to the city where the company Study in Brown's record label is part of is headquartered?",
+   "gold_answers": [
+    "2013"
+   ],
+   "prediction": "2008",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.25,
+   "recall@5": 0.5,
+   "retrieved_ids": [
+    "p925",
+    "p914",
+    "p915",
+    "p907",
+    "p874"
+   ],
+   "num_hops": 4,
+   "fallback": false,
+   "raw_response": "Answer: 2008"
+  },
+  {
+   "id": "2hop__32887_578772",
+   "question": "What is the dynasty the oldest wooden buildings in China be dated to an example of?",
+   "gold_answers": [
+    "Chinese surname",
+    "surname"
+   ],
+   "prediction": "Tang dynasty",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.5,
+   "recall@5": 0.5,
+   "retrieved_ids": [
+    "p940",
+    "p937",
+    "p927",
+    "p935",
+    "p944"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "The passage states that the oldest surviving wooden halls in China date to the Tang dynasty.  \nAnswer: Tang dynasty"
+  },
+  {
+   "id": "2hop__835710_7298",
+   "question": "Along with the Closer performer, what notable pop artist started out his career on adult contemporary radio?",
+   "gold_answers": [
+    "Michael Bublé"
+   ],
+   "prediction": "Michael Bublé",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 0.0,
+   "recall@5": 0.5,
+   "retrieved_ids": [
+    "p954",
+    "p948",
+    "p951",
+    "p957",
+    "p963"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Answer: Michael Bublé"
+  },
+  {
+   "id": "3hop1__507961_160713_77246",
+   "question": "What is the meaning of the word that is also a majority religion in India when the country where Banna is located was created in the Arabic dictionary?",
+   "gold_answers": [
+    "the country of India",
+    "IND",
+    "IN",
+    "India",
+    "in",
+    "Republic of India"
+   ],
+   "prediction": "submission",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.3333333333333333,
+   "recall@5": 0.3333333333333333,
+   "retrieved_ids": [
+    "p969",
+    "p972",
+    "p970",
+    "p984",
+    "p976"
+   ],
+   "num_hops": 3,
+   "fallback": false,
+   "raw_response": "Answer: submission"
+  },
+  {
+   "id": "4hop2__567956_39078_8987_8974",
+   "question": "Normalization occurred in Country A that invaded Country B because the military branch was unprepared. Country B was the only communist country to have an embassy where?",
+   "gold_answers": [
+    "Alfredo Stroessner's Paraguay",
+    "Alfredo Stroessner"
+   ],
+   "prediction": "Paraguay",
+   "em": 0.0,
+   "f1": 0.5,
+   "recall@2": 0.25,
+   "recall@5": 0.25,
+   "retrieved_ids": [
+    "p986",
+    "p1000",
+    "p995",
+    "p661",
+    "p660"
+   ],
+   "num_hops": 4,
+   "fallback": false,
+   "raw_response": "Answer: Paraguay"
+  },
+  {
+   "id": "3hop1__389761_567566_84283",
+   "question": "Who owns the record label of the Another Page performer?",
+   "gold_answers": [
+    "Warner Music Group",
+    "Warner Music"
+   ],
+   "prediction": "Warner Bros. Records",
+   "em": 0.0,
+   "f1": 0.4,
+   "recall@2": 0.3333333333333333,
+   "recall@5": 0.6666666666666666,
+   "retrieved_ids": [
+    "p1011",
+    "p1013",
+    "p1053",
+    "p1017",
+    "p1010"
+   ],
+   "num_hops": 3,
+   "fallback": false,
+   "raw_response": "Christopher Cross’s album “Another Page” was released on Warner Bros. Records.  \n\nAnswer: Warner Bros. Records"
+  },
+  {
+   "id": "4hop2__71753_729371_70784_79935",
+   "question": "When was the region that lies to the north of where Israel is located and the location of Operation Earnest Will established?",
+   "gold_answers": [
+    "1930"
+   ],
+   "prediction": "1987",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.25,
+   "recall@5": 0.25,
+   "retrieved_ids": [
+    "p1247",
+    "p1034",
+    "p1237",
+    "p1360",
+    "p777"
+   ],
+   "num_hops": 4,
+   "fallback": false,
+   "raw_response": "Answer: 1987"
+  },
+  {
+   "id": "4hop1__152562_5274_458768_33632",
+   "question": "What day is the feast held, in the city that holds the headquarters of the only music company that is larger than the record label of Vilaiyaadu Mankatha?",
+   "gold_answers": [
+    "May 4"
+   ],
+   "prediction": "January 1, 1991",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.25,
+   "recall@5": 0.25,
+   "retrieved_ids": [
+    "p1055",
+    "p1060",
+    "p1048",
+    "p1061",
+    "p1065"
+   ],
+   "num_hops": 4,
+   "fallback": false,
+   "raw_response": "Answer: January 1, 1991"
+  },
+  {
+   "id": "2hop__151750_141308",
+   "question": "What company is the record label of Magic Christian Music part of?",
+   "gold_answers": [
+    "Apple Corps"
+   ],
+   "prediction": "Apple Corps Ltd.",
+   "em": 0.0,
+   "f1": 0.8,
+   "recall@2": 1.0,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p1062",
+    "p1058",
+    "p1059",
+    "p1013",
+    "p1041"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Apple Corps Ltd."
+  },
+  {
+   "id": "2hop__861157_135481",
+   "question": "What is the competition the 1972 Federation Cup is part of named after?",
+   "gold_answers": [
+    "International Tennis Federation",
+    "ITF"
+   ],
+   "prediction": "Fed Cup",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.5,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p1085",
+    "p1071",
+    "p1076",
+    "p1092",
+    "p258"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "The 1972 Federation Cup is part of the competition named the **Fed Cup**.  \nAnswer: Fed Cup"
+  },
+  {
+   "id": "3hop2__304722_330033_63959",
+   "question": "When was the last time Tony Richard's team beat the 1894-95 FA Cup Winner?",
+   "gold_answers": [
+    "1 December 2010"
+   ],
+   "prediction": "1995",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.3333333333333333,
+   "recall@5": 0.3333333333333333,
+   "retrieved_ids": [
+    "p1088",
+    "p1094",
+    "p1102",
+    "p1096",
+    "p1086"
+   ],
+   "num_hops": 3,
+   "fallback": false,
+   "raw_response": "Answer: 1995"
+  },
+  {
+   "id": "3hop1__831499_228453_10972",
+   "question": "When did the city where the headquarters of Barton Premium Blend's manufacturer is located elect its first black mayor?",
+   "gold_answers": [
+    "1970s"
+   ],
+   "prediction": "2008–2009",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.3333333333333333,
+   "recall@5": 0.6666666666666666,
+   "retrieved_ids": [
+    "p1115",
+    "p1116",
+    "p956",
+    "p1111",
+    "p1114"
+   ],
+   "num_hops": 3,
+   "fallback": false,
+   "raw_response": "Answer: 2008–2009"
+  },
+  {
+   "id": "3hop1__92991_78276_68042",
+   "question": "When did the majority party in the body which determines the rules of the US House and US Senate gain control of the House?",
+   "gold_answers": [
+    "the 2010 election"
+   ],
+   "prediction": "January 3, 2015",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.0,
+   "recall@5": 0.0,
+   "retrieved_ids": [
+    "p806",
+    "p314",
+    "p799",
+    "p797",
+    "p119"
+   ],
+   "num_hops": 3,
+   "fallback": false,
+   "raw_response": "Answer: January 3, 2015"
+  },
+  {
+   "id": "3hop1__169494_42197_18397",
+   "question": "Where did the arguer that Dmitry Okhotsimsky's country of citizenship had become an imperialist power declare he would intervene in the Korean conflict?",
+   "gold_answers": [
+    "the Politburo",
+    "Politburo"
+   ],
+   "prediction": "the south",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.6666666666666666,
+   "recall@5": 0.6666666666666666,
+   "retrieved_ids": [
+    "p1134",
+    "p1141",
+    "p1139",
+    "p1799",
+    "p81"
+   ],
+   "num_hops": 3,
+   "fallback": false,
+   "raw_response": "Answer: the south"
+  },
+  {
+   "id": "2hop__77134_88165",
+   "question": "Who did the person Sarah married to in the bible marry after the death of Sarah?",
+   "gold_answers": [
+    "Keturah"
+   ],
+   "prediction": "Keturah",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 0.5,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p1163",
+    "p1162",
+    "p1165",
+    "p1164",
+    "p1166"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Sarah’s husband was Abraham, and after Sarah’s death Abraham married Keturah.  \nAnswer: Keturah"
+  },
+  {
+   "id": "2hop__156700_73244",
+   "question": "Where is the origin of the river that Kraai River is a tributary of?",
+   "gold_answers": [
+    "Thaba Putsoa"
+   ],
+   "prediction": "Thaba Putsoa",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 1.0,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p1188",
+    "p1191",
+    "p1179",
+    "p936",
+    "p1181"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "The Kraai River flows into the Orange River, whose source is listed as Thaba Putsoa.  \nAnswer: Thaba Putsoa"
+  },
+  {
+   "id": "2hop__149862_108549",
+   "question": "Who created the work that features the appearance of Cosmic Boy?",
+   "gold_answers": [
+    "Alfred Gough",
+    "Miles Millar"
+   ],
+   "prediction": "Alfred Gough and Miles Millar",
+   "em": 0.0,
+   "f1": 0.5714285714285715,
+   "recall@2": 0.5,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p1206",
+    "p1196",
+    "p773",
+    "p1211",
+    "p1203"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Alfred Gough and Miles Millar\n\nAnswer: Alfred Gough and Miles Millar"
+  },
+  {
+   "id": "2hop__24648_192417",
+   "question": "What is the league of the Carolina Panthers an example of?",
+   "gold_answers": [
+    "sports league",
+    "Sports league",
+    "league"
+   ],
+   "prediction": "National Football League",
+   "em": 0.0,
+   "f1": 0.5,
+   "recall@2": 0.5,
+   "recall@5": 0.5,
+   "retrieved_ids": [
+    "p1222",
+    "p1226",
+    "p1225",
+    "p1229",
+    "p1521"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "The Carolina Panthers play in the National Football League.\n\nAnswer: National Football League"
+  },
+  {
+   "id": "4hop1__105401_17130_70784_79935",
+   "question": "When was the region that lies to the north of the region where Strangers No More took place and the Persian Gulf created?",
+   "gold_answers": [
+    "1930"
+   ],
+   "prediction": "not mentioned",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.0,
+   "recall@5": 0.25,
+   "retrieved_ids": [
+    "p1243",
+    "p1239",
+    "p1237",
+    "p1238",
+    "p1033"
+   ],
+   "num_hops": 4,
+   "fallback": false,
+   "raw_response": "Answer: not mentioned"
+  },
+  {
+   "id": "2hop__685930_110949",
+   "question": "What is the date of birth for the performer of Hits?",
+   "gold_answers": [
+    "11 September 1962"
+   ],
+   "prediction": "11 September 1962",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 1.0,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p1258",
+    "p1266",
+    "p411",
+    "p622",
+    "p690"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Mauro Scocco, the performer of *Hits*, was born on 11 September 1962.  \nAnswer: 11 September 1962"
+  },
+  {
+   "id": "3hop1__353661_629431_64412",
+   "question": "When did the city where the author of Sacerdotii Nostri Primordia died become its own country?",
+   "gold_answers": [
+    "11 February 1929"
+   ],
+   "prediction": "1929",
+   "em": 0.0,
+   "f1": 0.5,
+   "recall@2": 0.6666666666666666,
+   "recall@5": 0.6666666666666666,
+   "retrieved_ids": [
+    "p1280",
+    "p1282",
+    "p1513",
+    "p137",
+    "p1237"
+   ],
+   "num_hops": 3,
+   "fallback": false,
+   "raw_response": "Answer: 1929"
+  },
+  {
+   "id": "2hop__819974_129669",
+   "question": "In which state is Póvoa de Santa Iria's municipality located?",
+   "gold_answers": [
+    "Lisbon District",
+    "Lisbon"
+   ],
+   "prediction": "Portugal",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 1.0,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p1304",
+    "p1300",
+    "p1289",
+    "p209",
+    "p1561"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Answer: Portugal"
+  },
+  {
+   "id": "2hop__132929_120537",
+   "question": "When was the company that makes Skyflash abolished?",
+   "gold_answers": [
+    "30 November 1999"
+   ],
+   "prediction": "30 November 1999",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 0.5,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p1319",
+    "p691",
+    "p1313",
+    "p560",
+    "p1041"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Answer: 30 November 1999"
+  },
+  {
+   "id": "2hop__87589_362941",
+   "question": "Where was the founder of the National Women's Party born?",
+   "gold_answers": [
+    "Mount Laurel Township"
+   ],
+   "prediction": "Paulsdale, in Mount Laurel Township, New Jersey",
+   "em": 0.0,
+   "f1": 0.6,
+   "recall@2": 0.5,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p1127",
+    "p1339",
+    "p1329",
+    "p304",
+    "p1133"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Paulsdale, in Mount Laurel Township, New Jersey  \nAnswer: Paulsdale, in Mount Laurel Township, New Jersey"
+  },
+  {
+   "id": "3hop1__280834_547811_41132",
+   "question": "How many times did plague occur in the place where Bajazet's composer was born?",
+   "gold_answers": [
+    "22"
+   ],
+   "prediction": "22 times.",
+   "em": 0.0,
+   "f1": 0.6666666666666666,
+   "recall@2": 0.3333333333333333,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p1353",
+    "p1591",
+    "p1345",
+    "p1350",
+    "p1360"
+   ],
+   "num_hops": 3,
+   "fallback": false,
+   "raw_response": "The composer Antonio Vivaldi was born in Venice, and plague occurred there 22 times.  \nAnswer: 22 times."
+  },
+  {
+   "id": "2hop__88632_67668",
+   "question": "In Batman Under the Red Hood, who does the actor of Barney Stinson from How I Met Your Mother play?",
+   "gold_answers": [
+    "Nightwing / Dick Grayson",
+    "Nightwing",
+    "Dick Grayson",
+    "Batman",
+    "Robin"
+   ],
+   "prediction": "Jason Todd",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.5,
+   "recall@5": 0.5,
+   "retrieved_ids": [
+    "p1365",
+    "p1374",
+    "p1372",
+    "p1371",
+    "p1380"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Neil Patrick Harris, who plays Barney Stinson, provides the voice of Jason Todd (the Red Hood) in Batman: Under the Red Hood.  \nAnswer: Jason Todd"
+  },
+  {
+   "id": "2hop__258940_135844",
+   "question": "Who is the city where Lesnoye Sanatorium is located named after?",
+   "gold_answers": [
+    "Palmiro Togliatti"
+   ],
+   "prediction": "Palmiro Togliatti",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 1.0,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p1391",
+    "p1385",
+    "p207",
+    "p45",
+    "p1438"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "The city was renamed after Palmiro Togliatti.  \nAnswer: Palmiro Togliatti"
+  },
+  {
+   "id": "2hop__158275_35739",
+   "question": "When was one internet browser's version of Windows 8 made accessible?",
+   "gold_answers": [
+    "September 2013"
+   ],
+   "prediction": "September 2013",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 0.5,
+   "recall@5": 0.5,
+   "retrieved_ids": [
+    "p1400",
+    "p415",
+    "p1408",
+    "p1402",
+    "p1409"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "September 2013  \nAnswer: September 2013"
+  },
+  {
+   "id": "3hop1__423001_503371_21711",
+   "question": "When was the Palau de la Generalitat constructed in the city where Martin of the region of Pedrola died?",
+   "gold_answers": [
+    "built in the 15th century",
+    "15th century"
+   ],
+   "prediction": "15th century",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 0.3333333333333333,
+   "recall@5": 0.6666666666666666,
+   "retrieved_ids": [
+    "p1421",
+    "p390",
+    "p1413",
+    "p1424",
+    "p1418"
+   ],
+   "num_hops": 3,
+   "fallback": false,
+   "raw_response": "Answer: 15th century"
+  },
+  {
+   "id": "4hop1__813171_153080_33897_81096",
+   "question": "Who won the indy car race in the largest populated city in the state that the performer of Changes Two is from?",
+   "gold_answers": [
+    "Mario Andretti"
+   ],
+   "prediction": "A. J. Foyt",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.0,
+   "recall@5": 0.0,
+   "retrieved_ids": [
+    "p1563",
+    "p565",
+    "p1562",
+    "p1118",
+    "p219"
+   ],
+   "num_hops": 4,
+   "fallback": false,
+   "raw_response": "Answer: A. J. Foyt"
+  },
+  {
+   "id": "3hop1__46571_87694_64412",
+   "question": "When did the city that contains the basilica named after the saint who is holding a knife in the last supper become a country?",
+   "gold_answers": [
+    "11 February 1929"
+   ],
+   "prediction": "1861",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.0,
+   "recall@5": 0.0,
+   "retrieved_ids": [
+    "p1458",
+    "p1454",
+    "p1448",
+    "p1469",
+    "p1476"
+   ],
+   "num_hops": 3,
+   "fallback": false,
+   "raw_response": "Answer: 1861"
+  },
+  {
+   "id": "2hop__40970_90367",
+   "question": "What was the role of God in the Biblical crossing of the sea where herbivorous fishes have been seen feeding on gelatinous zooplankton?",
+   "gold_answers": [
+    "the Red Sea was parted by God",
+    "The red sea",
+    "Red Sea"
+   ],
+   "prediction": "God parted the Red Sea.",
+   "em": 0.0,
+   "f1": 0.8,
+   "recall@2": 1.0,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p1482",
+    "p1479",
+    "p1469",
+    "p1033",
+    "p1247"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "God caused the Red Sea to be divided, allowing the Israelites to cross on dry ground.  \nAnswer: God parted the Red Sea."
+  },
+  {
+   "id": "2hop__545711_52835",
+   "question": "Who wrote Turn Me On by the performer of Live from Austin, TX?",
+   "gold_answers": [
+    "John D. Loudermilk"
+   ],
+   "prediction": "John D. Loudermilk",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 0.5,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p1495",
+    "p628",
+    "p1494",
+    "p1489",
+    "p1603"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "The songwriter listed for “Turn Me On” is John D. Loudermilk.  \nAnswer: John D. Loudermilk"
+  },
+  {
+   "id": "4hop1__777217_32392_823060_610794",
+   "question": "What county is the city that shares a border with the state capital of the state where Andrew Deveaux was born located in?",
+   "gold_answers": [
+    "Richland County",
+    "Richland County, South Carolina"
+   ],
+   "prediction": "Richland County",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 0.25,
+   "recall@5": 0.5,
+   "retrieved_ids": [
+    "p1510",
+    "p799",
+    "p29",
+    "p1170",
+    "p1504"
+   ],
+   "num_hops": 4,
+   "fallback": false,
+   "raw_response": "The city that borders Columbia, South Carolina is Forest Acres, which is located in Richland County.\n\nAnswer: Richland County"
+  },
+  {
+   "id": "4hop1__72247_497223_15840_36014",
+   "question": "There is a video game named after the sports association that chooses where the super bowl is held. What was Nintendo's limit on games per developer per year on that game's platform?",
+   "gold_answers": [
+    "five"
+   ],
+   "prediction": "five games per year",
+   "em": 0.0,
+   "f1": 0.4,
+   "recall@2": 0.25,
+   "recall@5": 0.75,
+   "retrieved_ids": [
+    "p1529",
+    "p1523",
+    "p1518",
+    "p1519",
+    "p1524"
+   ],
+   "num_hops": 4,
+   "fallback": false,
+   "raw_response": "The limit was five games per year.  \nAnswer: five games per year"
+  },
+  {
+   "id": "2hop__167577_31122",
+   "question": "What century did the author of A Treatise Concerning the Principles of Human Knowledge live in?",
+   "gold_answers": [
+    "18th",
+    "18th-century",
+    "18th century"
+   ],
+   "prediction": "18th century",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 1.0,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p1547",
+    "p1551",
+    "p1538",
+    "p1541",
+    "p1546"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "The work was published in 1710, which is in the 18th century.  \nAnswer: 18th century"
+  },
+  {
+   "id": "4hop1__15607_59747_211319_557671",
+   "question": "Which county shares a border with the county where the most populous city in the state where armed robbery is a capital crime is located?",
+   "gold_answers": [
+    "Presque Isle County"
+   ],
+   "prediction": "Bryan County",
+   "em": 0.0,
+   "f1": 0.4,
+   "recall@2": 0.25,
+   "recall@5": 0.25,
+   "retrieved_ids": [
+    "p1558",
+    "p1562",
+    "p96",
+    "p213",
+    "p1560"
+   ],
+   "num_hops": 4,
+   "fallback": false,
+   "raw_response": "Answer: Bryan County"
+  },
+  {
+   "id": "3hop2__158279_71753_70784",
+   "question": "What region is directly north of where Israel and the final destination of export crops is?",
+   "gold_answers": [
+    "Kingdom of Saudi Arabia",
+    "sa",
+    "Saudi Arabia"
+   ],
+   "prediction": "Lebanon",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.3333333333333333,
+   "recall@5": 0.3333333333333333,
+   "retrieved_ids": [
+    "p1247",
+    "p1034",
+    "p1237",
+    "p1360",
+    "p777"
+   ],
+   "num_hops": 3,
+   "fallback": false,
+   "raw_response": "Answer: Lebanon"
+  },
+  {
+   "id": "3hop1__843207_755530_88011",
+   "question": "Where is the Bridge of Sighs located in the place of death of Sonata pian'e forte's composer?",
+   "gold_answers": [
+    "passes over the Rio di Palazzo"
+   ],
+   "prediction": "Venice",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.3333333333333333,
+   "recall@5": 0.3333333333333333,
+   "retrieved_ids": [
+    "p1596",
+    "p1350",
+    "p1345",
+    "p1421",
+    "p1448"
+   ],
+   "num_hops": 3,
+   "fallback": false,
+   "raw_response": "Answer: Venice"
+  },
+  {
+   "id": "3hop1__518381_709625_84283",
+   "question": "Who owns the record label of the Lovin' All Night performer?",
+   "gold_answers": [
+    "Warner Music Group",
+    "Warner Music"
+   ],
+   "prediction": "Jesse Tittsworth",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.6666666666666666,
+   "recall@5": 0.6666666666666666,
+   "retrieved_ids": [
+    "p1607",
+    "p1603",
+    "p1735",
+    "p957",
+    "p1604"
+   ],
+   "num_hops": 3,
+   "fallback": false,
+   "raw_response": "Answer: Jesse Tittsworth"
+  },
+  {
+   "id": "3hop1__857_846_7877",
+   "question": "Who many major sports centers are located in where the Yongle Emporer did great who the edict was addressed to?",
+   "gold_answers": [
+    "two"
+   ],
+   "prediction": "two",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 0.3333333333333333,
+   "recall@5": 0.3333333333333333,
+   "retrieved_ids": [
+    "p1619",
+    "p1620",
+    "p42",
+    "p1612",
+    "p1628"
+   ],
+   "num_hops": 3,
+   "fallback": false,
+   "raw_response": "Answer: two"
+  },
+  {
+   "id": "2hop__685045_19320",
+   "question": "What worldwide ranking does the university where Manuel Isaías López was educated hold?",
+   "gold_answers": [
+    "74th"
+   ],
+   "prediction": "74th",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 1.0,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p1643",
+    "p1645",
+    "p735",
+    "p1561",
+    "p1237"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Answer: 74th"
+  },
+  {
+   "id": "3hop1__379315_160713_77246",
+   "question": "What is the Arabic dictionary meaning of the word referring to the majority religion in the area of British India, that became India when the country containing Barawal was formed?",
+   "gold_answers": [
+    "the country of India",
+    "IND",
+    "IN",
+    "India",
+    "in",
+    "Republic of India"
+   ],
+   "prediction": "الإسلام",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.3333333333333333,
+   "recall@5": 0.3333333333333333,
+   "retrieved_ids": [
+    "p969",
+    "p972",
+    "p970",
+    "p984",
+    "p982"
+   ],
+   "num_hops": 3,
+   "fallback": false,
+   "raw_response": "Answer: الإسلام"
+  },
+  {
+   "id": "2hop__157251_556157",
+   "question": "What river does the system containing Umchabezi River serve as the mouth of?",
+   "gold_answers": [
+    "Limpopo River",
+    "Limpopo"
+   ],
+   "prediction": "Limpopo River",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 1.0,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p1655",
+    "p1657",
+    "p1192",
+    "p1672",
+    "p1666"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "The Umchabezi River feeds into the Mzingwane River, whose mouth is at the Limpopo River.  \nAnswer: Limpopo River"
+  },
+  {
+   "id": "2hop__6827_49664",
+   "question": "What was the original name of the bank that bought FleetBoston Financial?",
+   "gold_answers": [
+    "Bank of Italy"
+   ],
+   "prediction": "Bank of Italy",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 0.5,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p1313",
+    "p1676",
+    "p1682",
+    "p1225",
+    "p1449"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "The bank that bought FleetBoston Financial is Bank of America, which was originally founded as the Bank of Italy.  \nAnswer: Bank of Italy"
+  },
+  {
+   "id": "2hop__85713_72187",
+   "question": "The actor who played Thelma in \"Thelma and Louise\" also played which character in \"A League of Their Own\"?",
+   "gold_answers": [
+    "Dottie Hinson"
+   ],
+   "prediction": "Dottie Hinson",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 1.0,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p1711",
+    "p1700",
+    "p1710",
+    "p1701",
+    "p1693"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Geena Davis played Dottie Hinson in “A League of Their Own.”  \nAnswer: Dottie Hinson"
+  },
+  {
+   "id": "3hop1__836699_15840_36002",
+   "question": "What were the Genesis's advantages over the platform of the game Nightshade?",
+   "gold_answers": [
+    "built on 16-bit architectures and offered improved graphics and sound",
+    "16-bit",
+    "16-bit architecture"
+   ],
+   "prediction": "larger library of games and lower price point",
+   "em": 0.0,
+   "f1": 0.11111111111111112,
+   "recall@2": 0.3333333333333333,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p1723",
+    "p1714",
+    "p1719",
+    "p1720",
+    "p1519"
+   ],
+   "num_hops": 3,
+   "fallback": false,
+   "raw_response": "Answer: larger library of games and lower price point"
+  },
+  {
+   "id": "2hop__3131_3300",
+   "question": "Which season was the runner up of the third season of American Idol on?",
+   "gold_answers": [
+    "season three"
+   ],
+   "prediction": "season three",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 0.0,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p1741",
+    "p1737",
+    "p608",
+    "p1736",
+    "p1738"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "The runner‑up of the third season, Diana DeGarmo, was on season three of American Idol.  \nAnswer: season three"
+  },
+  {
+   "id": "2hop__30905_189318",
+   "question": "Where did the person who sponsored the resolution to reopen trade with Vietnam along with Kerry go to college?",
+   "gold_answers": [
+    "National War College"
+   ],
+   "prediction": "United States Naval Academy",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.5,
+   "recall@5": 0.5,
+   "retrieved_ids": [
+    "p1760",
+    "p1761",
+    "p1748",
+    "p1758",
+    "p1757"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Answer: United States Naval Academy"
+  },
+  {
+   "id": "3hop2__304722_230978_63959",
+   "question": "When was the last time the team Matthew Webb was a member of beat the winner of the 1894-95 FA Cup?",
+   "gold_answers": [
+    "1 December 2010"
+   ],
+   "prediction": "1 December 2010",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 0.6666666666666666,
+   "recall@5": 1.0,
+   "retrieved_ids": [
+    "p1767",
+    "p1090",
+    "p1093",
+    "p713",
+    "p1088"
+   ],
+   "num_hops": 3,
+   "fallback": false,
+   "raw_response": "The most recent Birmingham City victory over Aston Villa was on 1 December 2010.\n\nAnswer: 1 December 2010"
+  },
+  {
+   "id": "3hop1__275261_443779_52195",
+   "question": "Who is the president of the newly declared independent country that formed the Timor Leste Commission of Truth and Friendship with the country where Pantar is found?",
+   "gold_answers": [
+    "Francisco Guterres"
+   ],
+   "prediction": "Francisco Guterres",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 0.3333333333333333,
+   "recall@5": 0.6666666666666666,
+   "retrieved_ids": [
+    "p814",
+    "p822",
+    "p818",
+    "p826",
+    "p810"
+   ],
+   "num_hops": 3,
+   "fallback": false,
+   "raw_response": "Answer: Francisco Guterres"
+  },
+  {
+   "id": "2hop__10620_49084",
+   "question": "Who plays the legendary figure featured in Historia Regum Britanniae in the show Once Upon a Time?",
+   "gold_answers": [
+    "Liam Thomas Garrigan",
+    "Liam Garrigan"
+   ],
+   "prediction": "Liam Garrigan",
+   "em": 1.0,
+   "f1": 1.0,
+   "recall@2": 0.5,
+   "recall@5": 0.5,
+   "retrieved_ids": [
+    "p1794",
+    "p1782",
+    "p1788",
+    "p1776",
+    "p1787"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Answer: Liam Garrigan"
+  },
+  {
+   "id": "3hop2__25177_19506_23299",
+   "question": "After the period which limited the supply of shellac; Białystok, Przemyśl were returned to what country along with the region they had been given in the Treaty of Schönbrunn?",
+   "gold_answers": [
+    "Polish state"
+   ],
+   "prediction": "Poland",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.3333333333333333,
+   "recall@5": 0.3333333333333333,
+   "retrieved_ids": [
+    "p1799",
+    "p1801",
+    "p299",
+    "p853",
+    "p92"
+   ],
+   "num_hops": 3,
+   "fallback": false,
+   "raw_response": "The territories around Białystok and Przemyśl were returned to Poland.\n\nAnswer: Poland"
+  },
+  {
+   "id": "2hop__85596_807969",
+   "question": "What team is the highest goal scorer in the EPL a member of?",
+   "gold_answers": [
+    "Egypt national football team"
+   ],
+   "prediction": "Blackburn Rovers",
+   "em": 0.0,
+   "f1": 0.0,
+   "recall@2": 0.0,
+   "recall@5": 0.0,
+   "retrieved_ids": [
+    "p1834",
+    "p1087",
+    "p1091",
+    "p1092",
+    "p1097"
+   ],
+   "num_hops": 2,
+   "fallback": false,
+   "raw_response": "Answer: Blackburn Rovers"
+  }
+ ]
+}
