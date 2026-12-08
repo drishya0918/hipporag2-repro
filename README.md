@@ -4,6 +4,8 @@ A from-scratch reproduction of **HippoRAG 2** ([Gutiérrez et al., ICML 2025](ht
 
 **Headline result:** on MuSiQue multi-hop questions, HippoRAG 2 significantly outperforms standard dense retrieval, and the gain **replicates on a held-out question set** (recall@5 +5.1, EM +11.0, F1 +9.8 points; paired bootstrap, p < 0.02).
 
+📄 **Technical report:** [HippoRAG2_reproduction_report.pdf](report/HippoRAG2_reproduction_report.pdf) (3 pages: method, results, analysis)
+
 ---
 
 ## Why multi-hop retrieval is hard

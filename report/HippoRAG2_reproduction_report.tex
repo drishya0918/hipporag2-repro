@@ -1,0 +1,259 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[a4paper,margin=0.75in,columnsep=0.28in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\definecolor{dense}{HTML}{9A9A92}
+\definecolor{hippo}{HTML}{2F6DB5}
+\definecolor{soft}{HTML}{1D9E75}
+
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.1ex}{0.6ex}
+\titlespacing*{\subsection}{0pt}{0.9ex}{0.4ex}
+\setlist{nosep,leftmargin=1.3em}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.08}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.85}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\dblfloatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{2}
+\setcounter{totalnumber}{5}
+
+\newcommand{\hr}{HippoRAG\,2}
+
+\title{\vspace{-1.2cm}\Large\bfseries Reproducing HippoRAG\,2 at Small Scale:\\ Graph-Based Retrieval for Multi-Hop Question Answering}
+\author{Drishya Kumar\\ \small Indian Institute of Technology Delhi\\ \small \url{https://github.com/drishya0918/hipporag2-repro}}
+\date{\small December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+\hr{} (Guti\'errez et al., 2025) augments retrieval-augmented generation with an LLM-built knowledge graph and Personalized PageRank (PPR), reporting gains over strong dense retrievers on multi-hop question answering. I re-implement the method from scratch and evaluate it on MuSiQue with a much smaller budget: a 33M-parameter embedding model, an open 120B LLM, and per-question corpora of about 1,800 passages. On a development set of 100 questions, \hr{} improves recall@5 from 0.563 to 0.628 and exact match (EM) from 0.300 to 0.410 over dense retrieval with the same embedding model. On a separate held-out set of 100 questions, evaluated with no further tuning, the gains replicate: recall@5 +5.1, EM +11.0 and F1 +9.8 points, all significant under a paired bootstrap ($p<0.02$). Analysis shows that almost all of the improvement comes from 2-hop questions. Ablations find that the LLM triple filter and the passage-node weight have little net effect. A ``soft fallback'' variant that looked promising on the development set did not replicate on held-out data and is reported as a negative result.
+\end{abstract}
+
+\section{Introduction}
+\begin{table*}[t]
+\centering\small
+\caption{Differences between the original paper and this reproduction. All other settings follow the paper.}
+\label{tab:setup}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & \textbf{Paper} & \textbf{This reproduction} \\
+\midrule
+Corpus & 11,656 passages, 1,000 questions & 1,751 (dev) / 1,836 (held-out) passages, 100 questions each \\
+Embedding model & NV-Embed-v2 (7B) & \texttt{bge-small-en-v1.5} (33M) \\
+LLM & Llama-3.3-70B-Instruct & \texttt{gpt-oss-120b} (via Groq and OpenRouter) \\
+Fact extraction & Two calls (NER, then triples) & One combined call per passage \\
+Passage--phrase links & Triple phrases only & Triple phrases plus the passage's entity list \\
+Synonym edges & Threshold 0.8 & Threshold 0.9; none between numbers/dates \\
+Triple-filter prompt & DSPy-optimised & Hand-written, three few-shot examples \\
+QA prompt & HippoRAG reading prompt & Own prompt: answer from passages only, short answer, never refuse \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Standard retrieval-augmented generation (RAG) scores each passage independently by its similarity to the question. This fails on \emph{multi-hop} questions, where the answer depends on a passage that shares little vocabulary with the question. For \emph{``What county is Erik Hort's birthplace a part of?''}, a dense retriever easily finds the passage stating that Erik Hort was born in Montebello, New York, but not the passage stating that Montebello is in Rockland County, which never mentions Erik Hort.
+
+\hr{} addresses this by building an open knowledge graph (KG) from LLM-extracted facts and running PPR seeded from facts that match the question, so that relevance can flow along chains such as \emph{Erik Hort $\rightarrow$ Montebello $\rightarrow$ passage}. This report asks whether the method's central claim, a consistent retrieval gain over dense retrieval on multi-hop QA, holds when the method is re-implemented independently at small scale. The contributions are:
+\begin{itemize}
+\item a from-scratch implementation of the full pipeline, using LangChain for LLM calls and python-igraph for PPR;
+\item an evaluation with a development/held-out split and paired bootstrap significance tests;
+\item ablations of the triple filter and passage weight, a per-hop analysis, and one documented negative result.
+\end{itemize}
+
+\section{Method}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw=black!55,rounded corners=2pt,align=center,minimum height=0.62cm,inner sep=2.5pt,fill=white},
+  arr/.style={-{Latex[length=1.6mm]},black!65,line width=0.55pt},
+  node distance=0.34cm and 0.26cm]
+\node[box] (p) {Passages};
+\node[box,right=of p] (ie) {LLM OpenIE\\ (entities, triples)};
+\node[box,right=of ie,fill=hippo!10,draw=hippo] (kg) {Knowledge\\ graph};
+\draw[arr] (p) -- (ie); \draw[arr] (ie) -- (kg);
+\node[box,below=0.75cm of p] (q) {Question};
+\node[box,right=of q] (qt) {Top-5\\ triples};
+\node[box,right=of qt] (f) {LLM\\ filter};
+\node[box,right=of f] (s) {Seeds};
+\node[box,below=0.45cm of s,fill=hippo!10,draw=hippo] (ppr) {PPR};
+\node[box,left=of ppr] (top) {Top-5\\ passages};
+\node[box,left=of top] (r) {QA\\ reader};
+\draw[arr] (q) -- (qt); \draw[arr] (qt) -- (f); \draw[arr] (f) -- (s);
+\draw[arr] (s) -- (ppr); \draw[arr] (ppr) -- (top); \draw[arr] (top) -- (r);
+\draw[arr,dashed] (kg.south) to[out=-90,in=0] (ppr.east);
+\draw[arr,dashed] (f.south) |- node[pos=0.25,left,font=\tiny,text=black!60]{no facts kept} (top.north);
+\begin{scope}[on background layer]
+\node[draw=black!20,fill=black!3,rounded corners=3pt,fit=(p)(ie)(kg),inner sep=3pt,label={[font=\tiny,text=black!60]above left:Offline}] {};
+\node[draw=black!20,fill=black!3,rounded corners=3pt,fit=(q)(s)(ppr)(r),inner sep=3pt,label={[font=\tiny,text=black!60]below left:Online}] {};
+\end{scope}
+\end{tikzpicture}
+\caption{The \hr{} pipeline as implemented. The dashed path is the fallback to dense retrieval when the filter keeps no facts.}
+\label{fig:pipeline}
+\end{figure}
+
+\paragraph{Offline indexing.} For each passage, an LLM extracts named entities and open \emph{(subject, relation, object)} triples. Subjects and objects become \emph{phrase nodes}; each triple adds a \emph{relation edge}. Each passage becomes a \emph{passage node} with \emph{context edges} to the phrases it contains. Phrase pairs whose embeddings have cosine similarity above a threshold are joined by \emph{synonym edges}, weighted by that similarity.
+
+\paragraph{Online retrieval.} The question is embedded and matched against all triple embeddings, and the top 5 triples are passed to an LLM filter (``recognition memory''), which keeps up to 4 relevant ones. Phrases from the kept triples become seed nodes (at most 5), each scored by the mean similarity of the kept triples it appears in. Every passage node is also seeded with its dense similarity to the question, multiplied by a weight factor of 0.05. PPR with damping 0.5 then runs over the weighted, undirected graph, and the top 5 passage nodes by PPR score are given to the QA reader. If the filter keeps no triples, the method falls back to dense retrieval (Figure~\ref{fig:pipeline}).
+
+\section{Experimental setup}
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=dev, width=0.44\textwidth, height=4.1cm, ybar, bar width=9pt,
+  ymin=0, ymax=1.0, ytick={0,0.2,0.4,0.6,0.8}, ylabel={Recall@5}, ylabel style={font=\small},
+  symbolic x coords={2-hop,3-hop,4-hop}, xtick=data, enlarge x limits=0.25,
+  title={\small Development (Q1--100)}, tick label style={font=\small},
+  nodes near coords, nodes near coords style={font=\tiny, /pgf/number format/fixed, /pgf/number format/precision=2},
+  axis lines*=left, ymajorgrids, grid style={black!8}]
+\addplot[fill=dense,draw=none] coordinates {(2-hop,0.635) (3-hop,0.544) (4-hop,0.432)};
+\addplot[fill=hippo,draw=none] coordinates {(2-hop,0.760) (3-hop,0.544) (4-hop,0.455)};
+\end{axis}
+\begin{axis}[
+  at={(dev.east)}, anchor=west, xshift=1.4cm,
+  width=0.44\textwidth, height=4.1cm, ybar, bar width=9pt,
+  ymin=0, ymax=1.0, ytick={0,0.2,0.4,0.6,0.8},
+  legend style={font=\footnotesize, at={(0.98,0.98)}, anchor=north east, draw=black!15, fill=white},
+  symbolic x coords={2-hop,3-hop,4-hop}, xtick=data, enlarge x limits=0.25,
+  title={\small Held-out (Q101--200)}, tick label style={font=\small},
+  nodes near coords, nodes near coords style={font=\tiny, /pgf/number format/fixed, /pgf/number format/precision=2},
+  axis lines*=left, ymajorgrids, grid style={black!8}]
+\addplot[fill=dense,draw=none] coordinates {(2-hop,0.673) (3-hop,0.512) (4-hop,0.353)};
+\addplot[fill=hippo,draw=none] coordinates {(2-hop,0.773) (3-hop,0.488) (4-hop,0.368)};
+\legend{Dense retrieval, HippoRAG\,2}
+\end{axis}
+\end{tikzpicture}
+\caption{Recall@5 by number of hops. In both sets, \hr{}'s gain comes almost entirely from 2-hop questions.}
+\label{fig:hops}
+\end{figure*}
+
+\paragraph{Data.} I use the MuSiQue release distributed with \hr{}. MuSiQue questions require 2--4 hops, and each comes with 20 attached passages, of which 2--4 are gold supporting passages. The \emph{development set} is questions 1--100 (1,751 unique passages); it was used for all debugging and design decisions. The \emph{held-out set} is questions 101--200 (1,836 passages), evaluated once with every setting frozen. Each set's corpus is the union of its questions' attached passages, so each question retains its distractors.
+
+\paragraph{Models and metrics.} Both methods use the same embedding model (\texttt{BAAI/bge-small-en-v1.5}), the same LLM (\texttt{gpt-oss-120b}, low reasoning effort, temperature 0) and the same QA prompt, so the retriever is the only difference between them. I report passage recall@2 and recall@5, and answer EM and token-level F1 with SQuAD-style normalization. Significance is assessed with a paired bootstrap over questions (10,000 resamples), reporting 95\% confidence intervals and the fraction of resamples with gain $\le 0$.
+
+\paragraph{Differences from the paper.} Table~\ref{tab:setup} lists every deviation. The most consequential are the far smaller embedding model, the smaller per-question corpora, and two design choices made during development: linking each passage to its extracted entity list (because long triple objects such as \emph{``diego maradona goal of the century''} failed to connect to the entity node \emph{``diego maradona''}), and raising the synonym threshold to 0.9 with no synonym edges between numbers or dates (about half of the sampled synonym pairs at 0.8 were wrong for this embedding model).
+
+
+
+\section{Results}
+\paragraph{Main result.} Table~\ref{tab:main} compares the two methods on both sets. \hr{} improves every metric on both. Crucially, the held-out gains closely match the development gains (recall@5 +5.1 vs.\ +6.5; EM +11.0 vs.\ +11.0), so the improvement is not an artefact of development-set tuning. All gains are significant (Table~\ref{tab:sig}). For reference, the original paper reports a +5.0-point recall@5 gain over its strongest dense retriever on MuSiQue (69.7 $\rightarrow$ 74.7).
+
+\begin{table}[t]
+\centering\small
+\caption{Main results. The held-out set was evaluated once, with all settings frozen.}
+\label{tab:main}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Split & Method & R@2 & R@5 & EM & F1 \\
+\midrule
+\multirow{2}{*}{Dev} & Dense & .395 & .563 & .300 & .406 \\
+ & \hr{} & \textbf{.483} & \textbf{.628} & \textbf{.410} & \textbf{.516} \\
+\midrule
+\multirow{2}{*}{Held-out} & Dense & .412 & .573 & .290 & .417 \\
+ & \hr{} & \textbf{.483} & \textbf{.624} & \textbf{.400} & \textbf{.516} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\caption{Gain of \hr{} over dense retrieval (points), with 95\% bootstrap CIs and the fraction of 10,000 resamples with gain $\le 0$.}
+\label{tab:sig}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrcc@{}}
+\toprule
+Split & Metric & Gain & 95\% CI & $P(\le0)$ \\
+\midrule
+\multirow{3}{*}{Dev} & R@5 & +6.5 & [+1.8, +11.3] & .003 \\
+ & EM & +11.0 & [+3.0, +19.0] & .004 \\
+ & F1 & +11.0 & [+4.6, +18.1] & $<$.001 \\
+\midrule
+\multirow{3}{*}{Held-out} & R@5 & +5.1 & [+0.3, +9.8] & .017 \\
+ & EM & +11.0 & [+4.0, +19.0] & .002 \\
+ & F1 & +9.8 & [+3.7, +16.4] & .001 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Gains by number of hops.} Figure~\ref{fig:hops} breaks recall@5 down by hop count. In both sets, the gain is concentrated on 2-hop questions (+12.5 and +10.0 points), while 3- and 4-hop questions show no reliable change (between $-2.4$ and $+2.3$). One explanation is that seeds come from first-hop facts, so a single PPR run reliably reaches passages one step away, but its probability mass dilutes across the many neighbours of intermediate nodes before reaching passages two or more hops away. The development-set question about Messi illustrates this: the filter kept the correct first-hop triple, yet the gold second-hop passage sat three steps from the seeds and was not retrieved. The 3- and 4-hop groups are small (30 and 22 questions in the development set), so these estimates are noisy.
+
+
+
+\paragraph{Ablations.} Table~\ref{tab:abl} reports variants on the development set. \emph{Removing the triple filter} leaves recall@5, EM and F1 statistically unchanged (recall@5 +0.7, 95\% CI [$-4.7$, $+5.8$]), but recall@2 trends lower ($-3.7$, CI [$-9.2$, $+1.6$]). This suggests the filter mainly sharpens the top of the ranking, while its cost is that it rejected every candidate fact on 45\% of development questions (33\% held-out), forcing a fallback. The paper likewise found the filter to have a small effect (73.0 $\rightarrow$ 74.7 recall@5). \emph{The passage-node weight} has little influence: recall@5 stays within one point across 0.01--0.3, consistent with the paper's choice of 0.05.
+
+\begin{table}[t]
+\centering\small
+\caption{Ablations and variants. ``FB'' is the fallback rate.}
+\label{tab:abl}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Variant & R@2 & R@5 & EM & F1 & FB \\
+\midrule
+\hr{} (dev) & .483 & .628 & .410 & .516 & 45\% \\
+\quad no triple filter & .447 & .635 & .430 & .534 & 0\% \\
+\quad weight 0.01 & .485 & .619 & .420 & .512 & 45\% \\
+\quad weight 0.1 & .478 & .629 & .450 & .531 & 45\% \\
+\quad weight 0.3 & .474 & .623 & .420 & .510 & 45\% \\
+\quad soft fallback & .493 & .662 & .450 & .562 & 0\% \\
+\midrule
+\hr{} (held-out) & .483 & .624 & .400 & .516 & 33\% \\
+\quad soft fallback & .480 & .632 & .400 & .518 & 0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{A negative result: soft fallback.} Motivated by the high fallback rate, I tested a \emph{soft fallback}: when the filter keeps no triples, use all 5 unfiltered triples as seeds instead of reverting to dense retrieval. On the development set it was the best configuration (recall@5 0.662, +3.4 over \hr{}, $p=0.07$). On the held-out set, however, the gain shrank to +0.7 recall@5 ($p=0.37$) and 0.0 EM. The development result was therefore largely an artefact of designing the variant on the same questions it was tested on, and I do not claim it as an improvement.
+
+\section{Engineering notes}
+Several problems surfaced during implementation, each of which would otherwise have biased the results:
+\begin{itemize}
+\item \textbf{Knowledge leakage.} An early QA prompt that allowed the reader to use its own knowledge produced EM 0.80 on a 5-question test with recall@5 of only 0.30. The prompt was restricted to the retrieved passages, and recall is treated as the primary retrieval metric.
+\item \textbf{An over-strict filter.} The first filter prompt rejected every fact, including correct first-hop facts, because no single fact answered the whole question. A prompt with a ``partial chain'' few-shot example fixed this.
+\item \textbf{Truncated JSON.} 292 of 1,751 extraction replies were missing their final brackets. A parser that repairs the ending, re-run over cached replies at no API cost, reduced failures to 1.
+\item \textbf{Duplicate titles.} Several distinct passages share a title (e.g.\ seven titled ``FC Barcelona''), so passages are identified by title and text.
+\end{itemize}
+
+\section{Limitations}
+With 100 questions per set, the confidence intervals are wide: the gains are significant, but their exact size is uncertain. Per-question corpora of about 1,800 passages make retrieval easier than the paper's 11,656-passage corpus, for both methods, so absolute numbers are not comparable with the paper's. The reader sometimes answers correctly from parametric knowledge even when recall is zero, which inflates EM and F1 for both methods. Two of my own design choices (entity linking and the recalibrated synonym threshold) were not ablated. Finally, the same model weights were served by two providers over the course of the project.
+
+\section{Conclusion}
+An independent, low-budget re-implementation of \hr{} reproduces its central claim: graph-based retrieval with PPR significantly outperforms dense retrieval on MuSiQue multi-hop questions, and the gain holds on a held-out set evaluated once with frozen settings. In this setting the benefit comes almost entirely from 2-hop questions, which points to multi-step graph traversal as the natural direction for further improvement. The soft-fallback result is a reminder that improvements found while developing on a set of questions need confirmation on questions that were not used to find them.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{hipporag2} B.~J. Guti\'errez, Y.~Shu, W.~Qi, S.~Zhou, and Y.~Su. From RAG to memory: Non-parametric continual learning for large language models. In \emph{ICML}, 2025. arXiv:2502.14802.
+\bibitem{hipporag} B.~J. Guti\'errez, Y.~Shu, Y.~Gu, M.~Yasunaga, and Y.~Su. HippoRAG: Neurobiologically inspired long-term memory for large language models. In \emph{NeurIPS}, 2024.
+\bibitem{musique} H.~Trivedi, N.~Balasubramanian, T.~Khot, and A.~Sabharwal. MuSiQue: Multihop questions via single-hop question composition. \emph{TACL}, 10:539--554, 2022.
+\bibitem{ppr} T.~H. Haveliwala. Topic-sensitive PageRank. In \emph{WWW}, 2002.
+\bibitem{rag} P.~Lewis et al. Retrieval-augmented generation for knowledge-intensive NLP tasks. In \emph{NeurIPS}, 2020.
+\bibitem{bge} S.~Xiao, Z.~Liu, P.~Zhang, and N.~Muennighoff. C-Pack: Packaged resources to advance general Chinese embedding. arXiv:2309.07597, 2023.
+\bibitem{bootstrap} B.~Efron and R.~J. Tibshirani. \emph{An Introduction to the Bootstrap}. Chapman \& Hall, 1993.
+\end{thebibliography}
+
+\end{document}
