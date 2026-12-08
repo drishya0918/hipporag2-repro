@@ -53,8 +53,9 @@ Output:"""
 
 class HippoRAG2Retriever:
     def __init__(self, use_filter=True, passage_weight=PASSAGE_WEIGHT,
-                 damping=DAMPING, graph_dir=GRAPH_DIR):
+                 damping=DAMPING, graph_dir=GRAPH_DIR, soft_fallback=False):
         self.use_filter = use_filter          # False = the "no filter" ablation
+        self.soft_fallback = soft_fallback    # True = our improvement
         self.passage_weight = passage_weight  # weight factor for passage seeds
         self.damping = damping                # PPR damping factor
         self.dense = DenseRetriever()         # for passage seeds and the fallback
@@ -95,6 +96,8 @@ class HippoRAG2Retriever:
         candidates = self.top_triples(question)
         if self.use_filter:
             kept = self.filter_triples(question, candidates)
+            if not kept and self.soft_fallback:
+                kept = candidates                 # soft fallback: still use the graph
         else:
             kept = candidates                     # ablation: keep all 5 facts, no LLM call
         self.last_used_fallback = not kept        # True when no facts survived the filter

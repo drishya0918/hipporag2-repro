@@ -13,6 +13,7 @@ VARIANTS = {
     "hipporag_w0.01": {"passage_weight": 0.01},
     "hipporag_w0.1": {"passage_weight": 0.1},
     "hipporag_w0.3": {"passage_weight": 0.3},
+    "hipporag_soft": {"soft_fallback": True},
 }
 
 def load_retriever(method: str):
