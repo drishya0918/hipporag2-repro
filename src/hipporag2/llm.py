@@ -24,6 +24,7 @@ def get_llm():
             api_key=os.environ["OPENROUTER_API_KEY"],
             temperature=0,
             max_retries=6,
+            timeout=60,
             extra_body={"reasoning": {"effort": "low"}},
         )
     return _llm
