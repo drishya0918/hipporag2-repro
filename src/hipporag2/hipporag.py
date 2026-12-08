@@ -52,16 +52,19 @@ Output:"""
 
 
 class HippoRAG2Retriever:
-    def __init__(self):
-        self.dense = DenseRetriever()          # for passage seeds and the fallback
+    def __init__(self, use_filter=True, passage_weight=PASSAGE_WEIGHT,
+                 damping=DAMPING, graph_dir=GRAPH_DIR):
+        self.use_filter = use_filter          # False = the "no filter" ablation
+        self.passage_weight = passage_weight  # weight factor for passage seeds
+        self.damping = damping                # PPR damping factor
+        self.dense = DenseRetriever()         # for passage seeds and the fallback
         self.corpus = self.dense.corpus
         self.n_passages = len(self.corpus)
-        self.g = ig.Graph.Read_Pickle(str(GRAPH_DIR / "graph.pkl"))
+        self.g = ig.Graph.Read_Pickle(str(graph_dir / "graph.pkl"))
         self.node_index = {name: i for i, name in enumerate(self.g.vs["name"])}
-        with open(GRAPH_DIR / "triples.json", encoding="utf-8") as f:
+        with open(graph_dir / "triples.json", encoding="utf-8") as f:
             self.triples = json.load(f)
-        self.triple_vecs = np.load(GRAPH_DIR / "triple_embeddings.npy")
-
+        self.triple_vecs = np.load(graph_dir / "triple_embeddings.npy")
     # Step 1: query -> triples
     def top_triples(self, question):
         q_vec = embed_texts([QUERY_PREFIX + question])[0]
@@ -90,8 +93,11 @@ class HippoRAG2Retriever:
 
     def retrieve(self, question, k=5, debug=False):
         candidates = self.top_triples(question)
-        kept = self.filter_triples(question, candidates)
-        self.last_used_fallback = not kept  # True when no facts survived the filter
+        if self.use_filter:
+            kept = self.filter_triples(question, candidates)
+        else:
+            kept = candidates                     # ablation: keep all 5 facts, no LLM call
+        self.last_used_fallback = not kept        # True when no facts survived the filter
         dense_scores = self.dense.scores(question)
 
         if debug:
@@ -99,7 +105,8 @@ class HippoRAG2Retriever:
             for t, s in candidates:
                 print(f"   {s:.3f}  {t}")
             print("Step 2, kept by the filter:", [t for t, _ in kept] or "NONE")
-            print("   raw filter reply:", repr(self.last_filter_raw[:400]))
+            if self.use_filter:
+                print("   raw filter reply:", repr(self.last_filter_raw[:400]))
 
         # Step 3: fallback when nothing survives the filter
         if not kept:
@@ -125,18 +132,17 @@ class HippoRAG2Retriever:
 
         # Step 4b: passage seeds = dense scores scaled to [0, 1], times the weight factor
         p = np.clip(dense_scores, 0, None)
-        reset[:self.n_passages] = p / p.max() * PASSAGE_WEIGHT
+        reset[:self.n_passages] = p / p.max() * self.passage_weight
 
         if debug:
             print("Step 4, phrase seeds:", [(ph, round(s / top_seed, 3)) for ph, s in seeds])
 
         # Step 5: Personalized PageRank, then rank the passage nodes
-        ppr = self.g.personalized_pagerank(damping=DAMPING, reset=reset.tolist(),
+        ppr = self.g.personalized_pagerank(damping=self.damping, reset=reset.tolist(),
                                            weights="weight", directed=False)
         passage_scores = np.array(ppr[:self.n_passages])
         top = np.argsort(-passage_scores)[:k]
         return [(self.corpus[i]["id"], float(passage_scores[i])) for i in top]
-
 
 def show(retriever, results, gold):
     for pid, score in results:

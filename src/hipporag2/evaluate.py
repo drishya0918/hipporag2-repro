@@ -6,17 +6,23 @@ import numpy as np
 from hipporag2.config import QUESTIONS_PATH, RESULTS_DIR
 from hipporag2.metrics import exact_match, f1_score, recall_at_k
 from hipporag2.qa import answer_question
-
+# Each ablation is just a name -> the settings it changes
+VARIANTS = {
+    "hipporag": {},
+    "hipporag_nofilter": {"use_filter": False},
+    "hipporag_w0.01": {"passage_weight": 0.01},
+    "hipporag_w0.1": {"passage_weight": 0.1},
+    "hipporag_w0.3": {"passage_weight": 0.3},
+}
 
 def load_retriever(method: str):
     if method == "dense":
         from hipporag2.retrieve import DenseRetriever
         return DenseRetriever()
-    if method == "hipporag":
+    if method in VARIANTS:
         from hipporag2.hipporag import HippoRAG2Retriever
-        return HippoRAG2Retriever()
-    raise ValueError(f"Unknown method '{method}': use dense, hipporag or compare")
-
+        return HippoRAG2Retriever(**VARIANTS[method])
+    raise ValueError(f"Unknown method '{method}'. Choose from: dense, {', '.join(VARIANTS)}")
 
 def summarize(method: str, records: list) -> dict:
     summary = {
@@ -79,9 +85,9 @@ def evaluate(method: str, n: int):
     print("Saved to", out_path)
 
 
-def compare(n: int):
+def compare(n: int, methods: list):
     summaries = []
-    for method in ["dense", "hipporag"]:
+    for method in methods:
         path = RESULTS_DIR / f"{method}_n{n}.json"
         if not path.exists():
             print(f"Missing {path}. Run: python src/hipporag2/evaluate.py {method} {n}")
@@ -90,23 +96,23 @@ def compare(n: int):
             summaries.append(json.load(f)["summary"])
 
     metrics = ["recall@2", "recall@5", "EM", "F1"]
-    lines = ["| Method | " + " | ".join(metrics) + " |",
-             "|---" * (len(metrics) + 1) + "|"]
+    lines = ["| Method | " + " | ".join(metrics) + " | Fallback |",
+             "|---" * (len(metrics) + 2) + "|"]
     for s in summaries:
-        lines.append(f"| {s['method']} | " + " | ".join(f"{s[m]:.3f}" for m in metrics) + " |")
+        fallback = f"{s['fallback_rate']:.0%}" if "fallback_rate" in s else "-"
+        lines.append(f"| {s['method']} | " + " | ".join(f"{s[m]:.3f}" for m in metrics)
+                     + f" | {fallback} |")
     table = "\n".join(lines)
 
     print(table)
-    if "fallback_rate" in summaries[1]:
-        print(f"\nHippoRAG 2 used the fallback on {summaries[1]['fallback_rate']:.0%} of questions")
     with open(RESULTS_DIR / f"comparison_n{n}.md", "w", encoding="utf-8") as f:
         f.write(table + "\n")
-
 
 if __name__ == "__main__":
     command = sys.argv[1]
     n = int(sys.argv[2]) if len(sys.argv) > 2 else 100
     if command == "compare":
-        compare(n)
+        methods = sys.argv[3:] or ["dense", "hipporag"]
+        compare(n, methods)
     else:
         evaluate(command, n)
