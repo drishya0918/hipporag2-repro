@@ -49,15 +49,27 @@ def normalize_phrase(s) -> str:
 
 
 def parse_json(text: str):
-    """Pull the JSON object out of the model's reply; None if it isn't valid JSON."""
-    start, end = text.find("{"), text.rfind("}")
-    if start == -1 or end == -1:
-        return None
-    try:
-        return json.loads(text[start:end + 1])
-    except json.JSONDecodeError:
+    """Pull the JSON object out of the model's reply, repairing a missing ending if needed."""
+    start = text.find("{")
+    if start == -1:
         return None
 
+    # 1. Normal case: a complete object from the first "{" to the last "}"
+    end = text.rfind("}")
+    if end > start:
+        try:
+            return json.loads(text[start:end + 1])
+        except json.JSONDecodeError:
+            pass
+
+    # 2. Repair: the reply stopped just before its final brackets, so add them back
+    body = text[start:].rstrip()
+    for ending in ["}", "]}", "]]}"]:
+        try:
+            return json.loads(body + ending)
+        except json.JSONDecodeError:
+            continue
+    return None
 
 def extract(passage: dict) -> dict:
     """Run OpenIE on one passage and return cleaned entities and triples."""
@@ -94,8 +106,8 @@ def main(n: int):
             results = json.load(f)
 
     for i, p in enumerate(corpus):
-        if p["id"] in results:
-            continue
+        if p["id"] in results and results[p["id"]]["ok"]:
+            continue  # already extracted successfully
         try:
             results[p["id"]] = extract(p)
         except Exception as e:  # e.g. the daily limit: save progress and stop cleanly

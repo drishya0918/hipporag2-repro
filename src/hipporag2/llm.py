@@ -1,9 +1,10 @@
 import hashlib
 import json
 from pathlib import Path
-
 from dotenv import load_dotenv
-from langchain_groq import ChatGroq
+import os
+
+from langchain_openai import ChatOpenAI
 
 load_dotenv() 
 
@@ -14,13 +15,18 @@ _llm = None
 
 
 def get_llm():
-    """Create the Groq client the first time it's needed."""
+    """Create the OpenRouter client the first time it's needed."""
     global _llm
     if _llm is None:
-        _llm = ChatGroq(model=MODEL_NAME, temperature=0, max_retries=6,
-                        reasoning_effort="low")
+        _llm = ChatOpenAI(
+            model=MODEL_NAME,
+            base_url="https://openrouter.ai/api/v1",
+            api_key=os.environ["OPENROUTER_API_KEY"],
+            temperature=0,
+            max_retries=6,
+            extra_body={"reasoning": {"effort": "low"}},
+        )
     return _llm
-
 def _cache_path(prompt: str) -> Path:
     """Fingerprint (model + prompt) to get a unique filename."""
     key = hashlib.sha256((MODEL_NAME + "\n" + prompt).encode("utf-8")).hexdigest()

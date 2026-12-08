@@ -91,6 +91,7 @@ class HippoRAG2Retriever:
     def retrieve(self, question, k=5, debug=False):
         candidates = self.top_triples(question)
         kept = self.filter_triples(question, candidates)
+        self.last_used_fallback = not kept  # True when no facts survived the filter
         dense_scores = self.dense.scores(question)
 
         if debug:
